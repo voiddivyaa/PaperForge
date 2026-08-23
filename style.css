@@ -1,0 +1,811 @@
+/* =========================================================
+   PAPERFORGE — DREAMY RESEARCH UI
+   ========================================================= */
+
+
+/* =========================================================
+   MAIN BACKGROUND
+   ========================================================= */
+
+.stApp {
+    background:
+        radial-gradient(
+            circle at 50% -10%,
+            rgba(116, 92, 210, 0.30),
+            transparent 38%
+        ),
+        radial-gradient(
+            circle at 5% 45%,
+            rgba(53, 91, 170, 0.18),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 95% 70%,
+            rgba(130, 64, 150, 0.15),
+            transparent 30%
+        ),
+        #050611;
+
+    color: #f5f3ff;
+}
+
+
+/* =========================================================
+   DREAMY MOVING STARS
+   ========================================================= */
+
+.stApp::before {
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,0.9) 1px,
+            transparent 1.5px
+        ),
+        radial-gradient(
+            circle,
+            rgba(174,191,255,0.75) 1px,
+            transparent 1.5px
+        );
+
+    background-size:
+        120px 120px,
+        190px 190px;
+
+    background-position:
+        0 0,
+        60px 40px;
+
+    animation:
+        dreamyStars 50s linear infinite;
+
+    opacity: 0.40;
+}
+
+
+@keyframes dreamyStars {
+
+    0% {
+        background-position:
+            0 0,
+            60px 40px;
+    }
+
+    50% {
+        background-position:
+            -30px -120px,
+            100px -160px;
+    }
+
+    100% {
+        background-position:
+            0 -240px,
+            60px -320px;
+    }
+}
+
+
+/* =========================================================
+   CONTENT LAYER
+   ========================================================= */
+
+.main .block-container {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 1180px;
+
+    padding-top: 28px;
+
+    padding-bottom: 60px;
+}
+
+
+/* =========================================================
+   PAPERFORGE MAIN TITLE
+   ========================================================= */
+
+h1 {
+
+    text-align: center !important;
+
+    font-size: 62px !important;
+
+    font-weight: 900 !important;
+
+    letter-spacing: -2px;
+
+    color: #ffffff !important;
+
+    text-shadow:
+        0 0 12px rgba(255,255,255,0.20),
+        0 0 30px rgba(143,114,255,0.55),
+        0 0 70px rgba(108,82,255,0.30);
+
+    margin-bottom: 8px !important;
+}
+
+
+/* =========================================================
+   HERO DESCRIPTION
+   ========================================================= */
+
+h1 + div p {
+
+    text-align: center;
+
+    color: #aaa8c0;
+
+    font-size: 16px;
+
+}
+
+
+/* =========================================================
+   H2 — DREAMY FLOW HEADING
+   ========================================================= */
+
+h2 {
+
+    position: relative;
+
+    padding: 13px 21px !important;
+
+    margin-top: 28px !important;
+
+    margin-bottom: 18px !important;
+
+    border-radius: 18px;
+
+    color: #ffffff !important;
+
+    font-weight: 900 !important;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(139,112,255,0.18),
+            rgba(91,142,255,0.10),
+            rgba(139,112,255,0.035),
+            transparent
+        );
+
+    border-left:
+        4px solid rgba(169,140,255,0.95);
+
+    box-shadow:
+        0 0 32px rgba(126,98,255,0.11);
+
+    text-shadow:
+        0 0 15px rgba(180,160,255,0.42);
+}
+
+
+/* =========================================================
+   H3 — DREAMY FLOW HEADING
+   ========================================================= */
+
+h3 {
+
+    position: relative;
+
+    padding: 13px 22px !important;
+
+    margin-top: 25px !important;
+
+    margin-bottom: 18px !important;
+
+    border-left:
+        4px solid #a98cff !important;
+
+    border-radius:
+        0 18px 18px 0;
+
+    color: #ffffff !important;
+
+    font-weight: 850 !important;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(139,112,255,0.18),
+            rgba(91,142,255,0.10),
+            rgba(139,112,255,0.025),
+            transparent
+        );
+
+    box-shadow:
+        0 0 30px rgba(126,98,255,0.12);
+
+    text-shadow:
+        0 0 12px rgba(180,160,255,0.45);
+}
+
+
+/* =========================================================
+   HEADING FLOW LINE
+   ========================================================= */
+
+h2::after,
+h3::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 9px;
+
+    right: 20%;
+
+    bottom: -5px;
+
+    height: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(169,140,255,0.70),
+            rgba(100,160,255,0.28),
+            transparent
+        );
+
+    filter: blur(1px);
+
+    opacity: 0.65;
+
+    animation:
+        headingFlow 4s ease-in-out infinite;
+}
+
+
+@keyframes headingFlow {
+
+    0%,
+    100% {
+
+        opacity: 0.35;
+
+        transform:
+            translateX(0);
+    }
+
+    50% {
+
+        opacity: 0.85;
+
+        transform:
+            translateX(12px);
+    }
+}
+
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+section[data-testid="stSidebar"] {
+
+    background:
+        linear-gradient(
+            180deg,
+            #090a1d,
+            #04050d
+        );
+
+    border-right:
+        1px solid rgba(141,112,255,0.18);
+}
+
+
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3 {
+
+    background: none !important;
+
+    border-left: none !important;
+
+    box-shadow: none !important;
+}
+
+
+/* =========================================================
+   UPLOAD SECTION
+   ========================================================= */
+
+section[data-testid="stFileUploaderDropzone"] {
+
+    min-height: 95px !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(28,40,82,0.95),
+            rgba(36,25,71,0.95)
+        ) !important;
+
+    border:
+        2px dashed rgba(142,121,255,0.65) !important;
+
+    border-radius:
+        20px !important;
+
+    box-shadow:
+        0 0 30px rgba(98,80,255,0.12),
+        inset 0 0 30px rgba(140,111,255,0.04);
+
+    transition:
+        all 0.3s ease;
+}
+
+
+section[data-testid="stFileUploaderDropzone"]:hover {
+
+    border-color:
+        #b9a8ff !important;
+
+    box-shadow:
+        0 0 40px rgba(114,90,255,0.30),
+        inset 0 0 30px rgba(140,111,255,0.08);
+}
+
+
+/* =========================================================
+   METRIC CARDS
+   ========================================================= */
+
+div[data-testid="stMetric"] {
+
+    padding:
+        18px !important;
+
+    min-height:
+        105px;
+
+    border-radius:
+        18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(17,21,44,0.96),
+            rgba(23,19,44,0.96)
+        );
+
+    border:
+        1px solid rgba(142,121,255,0.32);
+
+    box-shadow:
+        0 8px 30px rgba(0,0,0,0.25);
+
+    transition:
+        all 0.25s ease;
+}
+
+
+div[data-testid="stMetric"]:hover {
+
+    transform:
+        translateY(-5px);
+
+    border-color:
+        rgba(184,168,255,0.90);
+
+    box-shadow:
+        0 15px 40px rgba(114,90,255,0.25);
+}
+
+
+div[data-testid="stMetricLabel"] {
+
+    color:
+        #aaa4bd !important;
+
+    font-weight:
+        700 !important;
+}
+
+
+div[data-testid="stMetricValue"] {
+
+    color:
+        #ffffff !important;
+
+    font-weight:
+        900 !important;
+
+    text-shadow:
+        0 0 18px rgba(149,124,255,0.42);
+}
+
+
+/* =========================================================
+   TABS
+   ========================================================= */
+
+button[data-baseweb="tab"] {
+
+    color:
+        #aaa5b8 !important;
+
+    background:
+        rgba(16,17,36,0.90) !important;
+
+    border:
+        1px solid rgba(102,88,168,0.22) !important;
+
+    border-radius:
+        13px 13px 0 0 !important;
+
+    margin-right:
+        5px;
+
+    font-weight:
+        800 !important;
+
+    transition:
+        all 0.25s ease;
+}
+
+
+button[data-baseweb="tab"]:hover {
+
+    color:
+        #ffffff !important;
+
+    background:
+        rgba(33,27,61,0.95) !important;
+
+    border-color:
+        rgba(154,131,255,0.55) !important;
+}
+
+
+button[data-baseweb="tab"][aria-selected="true"] {
+
+    color:
+        #ffffff !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(73,58,131,0.95),
+            rgba(39,59,104,0.95)
+        ) !important;
+
+    border-color:
+        rgba(170,152,255,0.90) !important;
+
+    box-shadow:
+        0 0 25px rgba(128,101,255,0.25);
+}
+
+
+/* =========================================================
+   MAIN ACTION BUTTONS
+   ========================================================= */
+
+.stButton > button {
+
+    min-height:
+        50px !important;
+
+    border-radius:
+        15px !important;
+
+    color:
+        #ffffff !important;
+
+    font-weight:
+        900 !important;
+
+    letter-spacing:
+        0.3px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #7056d9,
+            #3769c9
+        ) !important;
+
+    border:
+        1px solid #b5a5ff !important;
+
+    box-shadow:
+        0 8px 30px rgba(102,80,255,0.28);
+
+    transition:
+        all 0.25s ease !important;
+}
+
+
+.stButton > button:hover {
+
+    transform:
+        translateY(-4px)
+        scale(1.01);
+
+    background:
+        linear-gradient(
+            135deg,
+            #9277ff,
+            #4c83e8
+        ) !important;
+
+    box-shadow:
+        0 15px 45px rgba(128,101,255,0.42) !important;
+}
+
+
+.stButton > button:active {
+
+    transform:
+        translateY(0)
+        scale(0.98);
+}
+
+
+/* =========================================================
+   TEXT INPUT
+   ========================================================= */
+
+div[data-baseweb="input"] {
+
+    background:
+        rgba(16,17,36,0.95) !important;
+
+    border:
+        1px solid rgba(117,101,170,0.48) !important;
+
+    border-radius:
+        14px !important;
+
+    transition:
+        all 0.25s ease;
+}
+
+
+div[data-baseweb="input"]:focus-within {
+
+    border-color:
+        #b09cff !important;
+
+    box-shadow:
+        0 0 25px rgba(128,101,255,0.20);
+}
+
+
+/* =========================================================
+   TEXT AREA
+   ========================================================= */
+
+textarea {
+
+    background:
+        rgba(16,17,36,0.95) !important;
+
+    color:
+        #ffffff !important;
+
+    border:
+        1px solid rgba(117,101,170,0.48) !important;
+
+    border-radius:
+        14px !important;
+}
+
+
+/* =========================================================
+   EXPANDERS
+   ========================================================= */
+
+div[data-testid="stExpander"] {
+
+    background:
+        rgba(13,15,32,0.92) !important;
+
+    border:
+        1px solid rgba(119,102,168,0.30) !important;
+
+    border-radius:
+        15px !important;
+
+    transition:
+        all 0.25s ease;
+}
+
+
+div[data-testid="stExpander"]:hover {
+
+    border-color:
+        rgba(161,140,255,0.75) !important;
+
+    box-shadow:
+        0 0 25px rgba(128,101,255,0.10);
+}
+
+
+/* =========================================================
+   SUCCESS / INFO / WARNING BOXES
+   ========================================================= */
+
+div[data-testid="stAlert"] {
+
+    border-radius:
+        15px !important;
+
+    background:
+        rgba(18,20,42,0.90) !important;
+}
+
+
+/* =========================================================
+   DIVIDERS
+   ========================================================= */
+
+hr {
+
+    border:
+        none !important;
+
+    height:
+        1px !important;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(156,130,255,0.40),
+            rgba(91,142,255,0.25),
+            transparent
+        ) !important;
+
+    margin:
+        25px 0 !important;
+}
+
+
+/* =========================================================
+   GENERAL MARKDOWN TEXT
+   ========================================================= */
+
+.stMarkdown p {
+
+    color:
+        #c2bfd0;
+
+    line-height:
+        1.7;
+}
+
+
+/* =========================================================
+   PAPER RESULT TITLES
+   ========================================================= */
+
+.stMarkdown h3 strong {
+
+    color:
+        #ffffff;
+}
+
+
+/* =========================================================
+   CODE / RAW PAPER
+   ========================================================= */
+
+pre {
+
+    background:
+        #080a16 !important;
+
+    border:
+        1px solid rgba(126,98,255,0.25);
+
+    border-radius:
+        14px;
+}
+
+
+/* =========================================================
+   SPINNER
+   ========================================================= */
+
+div[data-testid="stSpinner"] {
+
+    color:
+        #b6a4ff !important;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+
+    width:
+        8px;
+}
+
+
+::-webkit-scrollbar-track {
+
+    background:
+        #050611;
+}
+
+
+::-webkit-scrollbar-thumb {
+
+    background:
+        linear-gradient(
+            #7560d9,
+            #416bc1
+        );
+
+    border-radius:
+        10px;
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+
+    background:
+        #a18cff;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    h1 {
+
+        font-size:
+            44px !important;
+
+        letter-spacing:
+            -1px;
+    }
+
+    h2 {
+
+        font-size:
+            25px !important;
+    }
+
+    h3 {
+
+        font-size:
+            20px !important;
+    }
+
+    button[data-baseweb="tab"] {
+
+        font-size:
+            11px !important;
+
+        padding:
+            8px !important;
+    }
+
+    div[data-testid="stMetric"] {
+
+        margin-bottom:
+            10px;
+    }
+}
