@@ -18,7 +18,14 @@ else:
     client = None
 
 
-MODEL = "gemini-3.6-flash"
+# Preferred models with fallback order in case of temporary high demand / 503 errors
+DEFAULT_MODELS = [
+    os.getenv("GEMINI_MODEL", "gemini-3.5-flash"),
+    "gemini-3.5-flash-lite",
+    "gemini-flash-latest",
+    "gemini-3.6-flash"
+]
+MODELS = list(dict.fromkeys(DEFAULT_MODELS))
 
 
 def ask_ai(prompt):
@@ -29,18 +36,19 @@ def ask_ai(prompt):
             "Please check your .env file."
         )
 
-    try:
+    last_error = None
+    for model_name in MODELS:
+        try:
+            response = client.models.generate_content(
+                model=model_name,
+                contents=prompt
+            )
+            return response.text
+        except Exception as e:
+            last_error = e
+            continue
 
-        response = client.models.generate_content(
-            model=MODEL,
-            contents=prompt
-        )
-
-        return response.text
-
-    except Exception as e:
-
-        return f"AI Error: {str(e)}"
+    return f"AI Error: {str(last_error)}"
 
 
 def analyze_paper(paper_text):
