@@ -113,17 +113,24 @@ def save_chunks(paper_id, chunks, embeddings):
     conn.commit()
     conn.close()
 
-def query_similar_chunks(query_embedding, limit=5):
+def query_similar_chunks(query_embedding, limit=5, paper_ids=None):
     conn = get_connection()
     if not conn:
         return []
     register_vector(conn)
     with conn.cursor() as cur:
-        # L2 distance (<->)
-        cur.execute(
-            "SELECT content FROM document_chunks ORDER BY embedding <-> %s LIMIT %s;",
-            (query_embedding, limit)
-        )
+        if paper_ids:
+            # Filter by specific papers uploaded in this session
+            cur.execute(
+                "SELECT content FROM document_chunks WHERE paper_id = ANY(%s) ORDER BY embedding <-> %s::vector LIMIT %s;",
+                (paper_ids, str(query_embedding), limit)
+            )
+        else:
+            # Global search
+            cur.execute(
+                "SELECT content FROM document_chunks ORDER BY embedding <-> %s::vector LIMIT %s;",
+                (str(query_embedding), limit)
+            )
         results = [row[0] for row in cur.fetchall()]
     conn.close()
     return results

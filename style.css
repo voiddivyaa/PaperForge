@@ -809,3 +809,39 @@ div[data-testid="stSpinner"] {
             10px;
     }
 }
+
+
+/* =========================================================
+   PAPER SELECTOR CARDS
+   ========================================================= */
+
+div[data-testid="stImage"] img {
+    max-height: 180px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 1px solid rgba(142,121,255,0.25);
+}
+
+
+/* =========================================================
+   FEATURE CARDS (h4 inside columns)
+   ========================================================= */
+
+h4 {
+    padding: 8px 14px !important;
+    margin-top: 10px !important;
+    margin-bottom: 6px !important;
+    border-left: 3px solid rgba(169,140,255,0.7) !important;
+    border-radius: 0 12px 12px 0;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    font-size: 16px !important;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(139,112,255,0.12),
+            transparent
+        );
+    text-shadow: 0 0 10px rgba(180,160,255,0.3);
+}
