@@ -56,3 +56,16 @@ def get_chunks(full_text):
                 chunks.append(f"[{sec_name}] {c}")
                 
     return chunks
+
+def get_pdf_thumbnail(pdf_bytes):
+    try:
+        document = fitz.open(stream=pdf_bytes, filetype="pdf")
+        page = document.load_page(0)
+        # Create a small thumbnail (scale down to ~20%)
+        pix = page.get_pixmap(matrix=fitz.Matrix(0.2, 0.2))
+        img_bytes = pix.tobytes("png")
+        document.close()
+        return img_bytes
+    except Exception as e:
+        print(f"Thumbnail extraction failed: {e}")
+        return None

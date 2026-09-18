@@ -2,13 +2,51 @@ import os
 import json
 import requests
 import re
+from google import genai
+
 from modules.prompts import (
     STRUCTURED_EXTRACTION_PROMPT,
-    QA_PROMPT
+    QA_PROMPT,
+    NOVELTY_PROMPT
 )
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434/api/generate")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen3.5:latest") # Using Qwen via Ollama
+
+USE_CLOUD_LLM = os.getenv("USE_CLOUD_LLM", "false").lower() == "true"
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+
+DEFAULT_MODELS = [
+    os.getenv("GEMINI_MODEL", "gemini-3.5-flash"),
+    "gemini-3.5-flash-lite",
+    "gemini-flash-latest",
+    "gemini-3.6-flash"
+]
+MODELS = list(dict.fromkeys(DEFAULT_MODELS))
+
+if USE_CLOUD_LLM and GEMINI_API_KEY:
+    client = genai.Client(api_key=GEMINI_API_KEY)
+else:
+    client = None
+
+def ask_cloud_llm(prompt, format_json=False):
+    if not client:
+        return '{"error": "Please check your .env file for GEMINI_API_KEY."}' if format_json else "Please check your .env file."
+
+    last_error = None
+    for model_name in MODELS:
+        try:
+            print(f"\n[DEBUG] Sending request to Gemini ({model_name})...")
+            response = client.models.generate_content(
+                model=model_name,
+                contents=prompt
+            )
+            return response.text
+        except Exception as e:
+            last_error = e
+            continue
+
+    return f'{{"error": "AI Error: {str(last_error)}" }}' if format_json else f"AI Error: {str(last_error)}"
 
 def ask_ollama(prompt, format_json=False):
     payload = {
@@ -51,12 +89,18 @@ def ask_ollama(prompt, format_json=False):
         print(f"[DEBUG] Ollama Request Failed: {e}")
         return f'{{"error": "Ollama Error: {str(e)}" }}' if format_json else f"Ollama Error: {str(e)}"
 
+def ask_llm(prompt, format_json=False):
+    if USE_CLOUD_LLM:
+        return ask_cloud_llm(prompt, format_json)
+    else:
+        return ask_ollama(prompt, format_json)
+
 
 def analyze_paper(paper_text):
     prompt = STRUCTURED_EXTRACTION_PROMPT.replace("{paper}", paper_text)
     
     # Qwen3.5 sometimes returns an empty string when forced with format="json" in Ollama
-    result_text = ask_ollama(prompt, format_json=False)
+    result_text = ask_llm(prompt, format_json=False)
     
     try:
         clean_text = result_text.strip()
@@ -81,4 +125,9 @@ def analyze_paper(paper_text):
 
 def answer_question(paper_text, question):
     prompt = QA_PROMPT.replace("{paper}", paper_text).replace("{question}", question)
-    return ask_ollama(prompt)
+    return ask_llm(prompt)
+
+def validate_novelty(idea_text, retrieved_chunks):
+    context = "\n---\n".join(retrieved_chunks)
+    prompt = NOVELTY_PROMPT.replace("{context}", context).replace("{idea}", idea_text)
+    return ask_llm(prompt)
